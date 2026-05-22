@@ -1,0 +1,17 @@
+{
+  "name": "plagguard-otp-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PlagGuard static frontend with real OTP SMS login support",
+  "scripts": {
+    "start": "node server.js",
+    "test:copyleaks": "node test.js",
+    "setup": "node -e \"const fs=require('fs');if(!fs.existsSync('sendotp.env')&&fs.existsSync('.env.example'))fs.copyFileSync('.env.example','sendotp.env');console.log(fs.existsSync('sendotp.env')?'sendotp.env ready':'Copy .env.example to sendotp.env manually');\""
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "plagiarism-checker": "^6.0.0"
+  }
+}

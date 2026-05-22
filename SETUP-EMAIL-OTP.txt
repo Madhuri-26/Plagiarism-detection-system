@@ -1,0 +1,35 @@
+PlagGuard Email OTP Setup
+
+1. Copy ".env.example" to ".env"
+
+2. Fill these values in ".env":
+OTP_EMAIL_FROM=yourgmail@gmail.com
+OTP_EMAIL_USERNAME=yourgmail@gmail.com
+OTP_EMAIL_PASSWORD=your Gmail app password
+EMAIL_SMTP_HOST=smtp.gmail.com
+EMAIL_SMTP_PORT=465
+NGROK_PUBLIC_URL=optional public ngrok URL
+
+3. Start the local app:
+double-click start-plagguard.bat
+
+4. Open:
+http://localhost:3000/html/login.html
+
+5. Optional public access:
+double-click start-ngrok.bat
+Then copy the ngrok public URL into NGROK_PUBLIC_URL in ".env"
+
+6. If ngrok asks for authentication first:
+run .\ngrok\ngrok.exe config add-authtoken YOUR_NGROK_AUTHTOKEN
+
+How the flow works:
+- User enters phone number
+- User enters email address
+- OTP is sent to that email
+- User enters the OTP on the site
+- If OTP is valid, login completes and the phone/email pair is saved
+
+Important Gmail note:
+- Use a Gmail App Password, not your normal Gmail password.
+- App Passwords require 2-Step Verification on the Gmail account.
